@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siren Food - Дәмді әрі Жылдам</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        .siren-yellow { color: #FFD700; }
+        .siren-yellow-bg { background-color: #FFD700; }
+        .siren-border-purple { border-color: #8668a3; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .menu-card {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+        #get-combo-btn:disabled {
+            background-color: #bfa000;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="opacity-0 transition-opacity duration-500">
+
+    <!-- Навигация -->
+    <header class="bg-black/80 backdrop-blur-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold siren-yellow">SIREN FOOD</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#menu" class="hover:siren-yellow transition">Мәзір</a>
+                <a href="#about" class="hover:siren-yellow transition">Біз туралы</a>
+                <a href="#combo-generator" class="hover:siren-yellow transition">Идеалды Комбо</a>
+                <a href="#contacts" class="hover:siren-yellow transition">Байланыс</a>
+            </nav>
+            <a href="tel:87787880698" class="hidden md:inline-block siren-yellow-bg text-black font-bold py-2 px-6 rounded-lg hover:bg-yellow-300 transition">
+                Тапсырыс беру
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">☰</button>
+        </div>
+        <!-- Мобильді меню -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#menu" class="block py-2">Мәзір</a>
+            <a href="#about" class="block py-2">Біз туралы</a>
+            <a href="#combo-generator" class="block py-2">Идеалды Комбо</a>
+            <a href="#contacts" class="block py-2">Байланыс</a>
+            <a href="tel:87787880698" class="block mt-4 siren-yellow-bg text-black text-center font-bold py-2 px-6 rounded-lg">Тапсырыс беру</a>
+        </div>
+    </header>
+
+    <!-- Басты экран -->
+    <main class="hero-bg">
+        <div class="container mx-auto px-6 py-20 text-center">
+            <img src="https://i.ibb.co/j3qYqX0/image.png" alt="Siren Food Logo" class="mx-auto mb-8 w-40 h-40 md:w-48 md:h-48 rounded-full shadow-lg border-4 siren-border-purple">
+            <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+                <span class="siren-yellow">SIREN FOOD</span>-пен бірге дәм әлеміне саяхат
+            </h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-gray-300">
+                Донер, пицца, роллдар және басқа да сүйікті тағамдарыңыз бір жерде! Жылдам жеткізу, ұмытылмас дәм.
+            </p>
+            <a href="#menu" class="siren-yellow-bg text-black font-bold py-4 px-10 rounded-lg text-lg hover:bg-yellow-300 transition">
+                Мәзірді көру
+            </a>
+        </div>
+    </main>
+
+    <!-- Біз туралы / Қайырымдылық -->
+    <section id="about" class="py-16 bg-[#2a2a2a]">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold mb-4 siren-yellow">Жақсылық жасау дәмдірек</h3>
+            <p class="text-lg max-w-4xl mx-auto text-gray-300 leading-relaxed">
+                Біз әрбір тапсырыстан түскен қаражаттың <span class="font-bold siren-yellow">10%-ын</span> қайырымдылыққа аударамыз. Қасиетті Құранда айтылғандай, садақа берумен мал-дүние ешқашан азаймайды, керісінше, Алла оның берекесін арттырады. 
+                <br><br>
+                Сіздің әрбір тапсырысыңыз – тек дәмді тағамға қанағаттанып қана қоймай, сонымен бірге мұқтаж жандарға көмек қолын созып, мол сауапқа кенелудің ерекше мүмкіндігі. Бізбен бірге болыңыз, жақсылықтың дәмін бірге татайық!
+            </p>
+        </div>
+    </section>
+    
+    <!-- Мәзір -->
+    <section id="menu" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-extrabold text-center mb-12 siren-yellow">Негізгі Мәзір</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Меню карточкалары -->
+                 <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1627993092652-5a23f365313a?q=80&w=1920&auto=format&fit=crop" alt="" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Донер</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Классик</span> <span>1200 тг</span></li>
+                        <li class="flex justify-between"><span>Авторлық</span> <span>1350 тг</span></li>
+                        <li class="flex justify-between"><span>Ащы (Острый)</span> <span>1250 тг</span></li>
+                        <li class="flex justify-between"><span>Шаурма</span> <span>1400 тг</span></li>
+                    </ul>
+                </div>
+                <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=1920&auto=format&fit=crop" alt="
+
+[Image of Пицца]
+" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Пицца</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Маргарита</span> <span>2000 тг</span></li>
+                        <li class="flex justify-between"><span>Пепперони</span> <span>2500 тг</span></li>
+                        <li class="flex justify-between"><span>Полонезе</span> <span>2500 тг</span></li>
+                    </ul>
+                </div>
+                <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1592891969420-9900a6e5f593?q=80&w=1920&auto=format&fit=crop" alt="" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Роллдар</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Филадельфия</span> <span>2100 тг</span></li>
+                        <li class="flex justify-between"><span>Мураками</span> <span>1800 тг</span></li>
+                        <li class="flex justify-between"><span>Запеченная</span> <span>2000 тг</span></li>
+                        <li class="flex justify-between"><span>Унаги темпура</span> <span>2000 тг</span></li>
+                        <li class="flex justify-between"><span>Калифорния</span> <span>2000 тг</span></li>
+                        <li class="flex justify-between"><span>Сяке темпура</span> <span>2000 тг</span></li>
+                    </ul>
+                </div>
+                <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=1920&auto=format&fit=crop" alt="" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Сеттер</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Сет Тофу (24шт)</span> <span>5500 тг</span></li>
+                        <li class="flex justify-between"><span>Сет Сакура (32шт)</span> <span>7500 тг</span></li>
+                        <li class="flex justify-between"><span>Сет Токио (40шт)</span> <span>10500 тг</span></li>
+                    </ul>
+                </div>
+                 <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1569058242253-92a9c5552b56?q=80&w=1920&auto=format&fit=crop" alt="" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Чикен</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>10 дана</span> <span>1900 тг</span></li>
+                        <li class="flex justify-between"><span>15 дана</span> <span>2900 тг</span></li>
+                        <li class="flex justify-between"><span>20 дана</span> <span>3800 тг</span></li>
+                        <li class="flex justify-between"><span>30 дана</span> <span>5700 тг</span></li>
+                    </ul>
+                </div>
+                <div class="menu-card rounded-lg overflow-hidden p-6">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=1920&auto=format&fit=crop" alt="" class="rounded-md mb-4 w-full h-48 object-cover">
+                    <h4 class="text-2xl font-bold mb-4 siren-yellow">Сусындар & Шәйлар</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Лимонадтар</span> <span>1600 тг</span></li>
+                        <li class="flex justify-between"><span>Патшайым Roody шәйі</span> <span>700 тг</span></li>
+                        <li class="flex justify-between"><span>Қара / Көк шай</span> <span>500 тг</span></li>
+                        <li class="flex justify-between"><span>Кола, Фанта, Спрайт</span> <span>350 тг</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gemini Комбо Ұсынушысы -->
+    <section id="combo-generator" class="py-16 bg-[#2a2a2a]">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-extrabold text-center mb-8 siren-yellow">✨ Идеалды Комбо Таңдау</h2>
+            <p class="text-lg max-w-2xl mx-auto text-gray-300 mb-8">
+                Не ішіп-жеуді білмейсіз бе? Негізгі тағамыңызды таңдаңыз, біздің жасанды интеллект сізге ең керемет үйлесімді ұсынсын!
+            </p>
+            <div class="max-w-md mx-auto">
+                <select id="main-dish-select" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600 text-white mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    <option value="Донер">Донер</option>
+                    <option value="Пицца">Пицца</option>
+                    <option value="Роллдар">Роллдар</option>
+                    <option value="Чикен">Чикен (тауық еті)</option>
+                </select>
+                <button id="get-combo-btn" class="w-full siren-yellow-bg text-black font-bold py-3 px-8 rounded-lg text-lg hover:bg-yellow-300 transition duration-300">
+                    ✨ Комбо Ұсыну
+                </button>
+            </div>
+            <div id="combo-result" class="mt-8 min-h-[100px] max-w-2xl mx-auto p-6 bg-gray-800 border border-gray-700 rounded-lg text-left hidden">
+                <!-- Нәтиже осында шығады -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Байланыс -->
+    <footer id="contacts" class="bg-black py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold siren-yellow mb-6">Бізбен байланысыңыз</h2>
+            <p class="text-xl mb-4">Тапсырыс беру үшін қоңырау шалыңыз:</p>
+            <a href="tel:87787880698" class="text-3xl font-extrabold hover:siren-yellow transition">8 (778) 788-06-98</a>
+            <p class="mt-6 mb-4">Бізді Instagram-да бақылаңыз:</p>
+            <a href="https://www.instagram.com/SIREN_FOOD" target="_blank" class="text-2xl font-bold hover:siren-yellow transition">@SIREN_FOOD</a>
+            <div class="mt-8 text-gray-400">
+                <p>Siren Food &copy; 2024. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('opacity-100');
+
+            // Мобильді меню
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Gemini API функциясы
+            const getComboBtn = document.getElementById('get-combo-btn');
+            const mainDishSelect = document.getElementById('main-dish-select');
+            const comboResultDiv = document.getElementById('combo-result');
+
+            const menuData = {
+                drinks: "Лимонадтар, Патшайым Roody шәйі, Қара / Көк шай, Кола, Фанта, Спрайт",
+                others: "Сорпа (Ірімшікті рамен, Классикалық рамен), Десерттер (Пирожный)"
+            };
+
+            getComboBtn.addEventListener('click', async () => {
+                const selectedDish = mainDishSelect.value;
+                comboResultDiv.classList.remove('hidden');
+                comboResultDiv.innerHTML = '<p class="text-center text-gray-400">Сізге арнап ең дәмді үйлесімді іздеудеміз...</p>';
+                getComboBtn.disabled = true;
+
+                const prompt = `Сіз "Siren Food" фаст-фуд мейрамханасының көңілді көмекшісісіз. Мен ${selectedDish} жегім келіп отыр. Маған осы тағаммен керемет үйлесетін бір сусын мен бір басқа тағамды (десерт немесе сорпа) таңдап берші. Неліктен бұл үйлесімнің керемет екенін қызықты етіп, тәбет ашатындай сипаттап бер. Жауабыңды қазақ тілінде жаз. Міне, бізде бар сусындар мен басқа тағамдар: Сусындар: ${menuData.drinks}. Басқа тағамдар: ${menuData.others}.`;
+                
+                const apiKey = ""; // API кілтін осында қойыңыз
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+
+                    if (!response.ok) throw new Error(`API қатесі: ${response.status}`);
+
+                    const data = await response.json();
+                    const candidate = data.candidates?.[0];
+                    
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        let resultText = candidate.content.parts[0].text;
+                        resultText = resultText.replace(/\*\*(.*?)\*\*/g, '<strong class="siren-yellow">$1</strong>');
+                        resultText = resultText.replace(/\*/g, '');
+                        resultText = resultText.replace(/\n/g, '<br>');
+                        comboResultDiv.innerHTML = `<div class="text-gray-300 leading-relaxed">${resultText}</div>`;
+                    } else {
+                        comboResultDiv.innerHTML = '<p class="text-center text-red-500">Өкінішке орай, ұсыныс алу мүмкін болмады. Кейінірек қайталап көріңіз.</p>';
+                    }
+                } catch (error) {
+                    console.error('Gemini API қатесі:', error);
+                    comboResultDiv.innerHTML = '<p class="text-center text-red-500">Ғаламтор байланысын тексеріп, қайталап көріңіз.</p>';
+                } finally {
+                    getComboBtn.disabled = false;
+                }
+            });
+        });
+
+        // Беттің біртіндеп пайда болуы
+        window.onload = () => {
+            document.body.style.opacity = '1';
+        };
+
+    </script>
+</body>
+</html>
+
